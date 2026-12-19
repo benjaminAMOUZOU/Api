@@ -10,7 +10,7 @@ var todos = new List<Todo>
     new Todo(3, "Call mom", DateTime.Now.AddDays(3), false)
 };
 
-app.MapGet("/todos{id}", Results<Ok<Todo>, NotFound> (int id) =>
+app.MapGet("/todos/{id}", Results<Ok<Todo>, NotFound> (int id) =>
 {
     var todo = todos.FirstOrDefault(t => t.Id == id);
     return todo is not null ? TypedResults.Ok(todo) : TypedResults.NotFound();
@@ -24,7 +24,7 @@ app.MapPost("/todos", (Todo task) =>
 
 app.MapGet("/todos", () => todos);
 
-app.MapDelete("/todos{id}", Results<Ok, NotFound> (int id) =>
+app.MapDelete("/todos/{id}", Results<Ok, NotFound> (int id) =>
 {
     var todo = todos.FirstOrDefault(t => t.Id == id);
     if (todo is null)

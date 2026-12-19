@@ -1,1 +1,21 @@
-GET http://localhost:5239
+GET http://localhost:5239/todos
+
+###
+
+POST http://localhost:5239/todos
+Content-Type: application/json
+
+{
+  "id": 4,
+  "name": "Going to the gym",  
+  "dueDate": "2026-12-20T15:30:00",
+  "isCompleted": false
+}         
+
+###
+
+GET http://localhost:5239/todos/2
+
+###
+
+DELETE http://localhost:5239/todos/3

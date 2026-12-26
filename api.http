@@ -8,7 +8,7 @@ Content-Type: application/json
 {
   "id": 4,
   "name": "Going to the gym",  
-  "dueDate": "2026-12-20T15:30:00",
+  "dueDate": "2026-12-27T15:30:00",
   "isCompleted": false
 }         
 

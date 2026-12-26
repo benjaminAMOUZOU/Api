@@ -30,6 +30,26 @@ app.MapPost("/todos", (Todo task) =>
 {
     todos.Add(task);
     return TypedResults.Created($"/todos/{task.Id}", task);
+}).AddEndpointFilter(async (context, next) =>
+{
+    var todo = context.GetArgument<Todo>(0);
+    var errors = new Dictionary<string, string[]>();
+    if (todo.DueDate < DateTime.Now)
+    {
+        errors.Add(nameof(todo.DueDate), new[] { "Due date cannot be in the past." });
+    }
+
+    if (todo.IsCompleted)
+    {
+        errors.Add(nameof(todo.IsCompleted), new[] { "New tasks cannot be marked as completed." });
+    }
+
+    if(errors.Count  > 0)
+    {
+        return TypedResults.ValidationProblem(errors);
+    }
+
+    return await next(context);
 });
 
 app.MapGet("/todos", () => todos);

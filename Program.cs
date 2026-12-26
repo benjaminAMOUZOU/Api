@@ -1,7 +1,17 @@
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Rewrite;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
+
+app.UseRewriter(new RewriteOptions().AddRedirect("tasks/(.*)", "todos/$1"));
+
+app.Use(async (context, next) =>
+{
+    Console.WriteLine($"Request: {context.Request.Method} {context.Request.Path} {DateTime.Now}");
+    await next.Invoke();
+    Console.WriteLine($"Response: {context.Response.StatusCode} {DateTime.Now}");
+});
 
 var todos = new List<Todo>
 {
@@ -39,3 +49,5 @@ app.MapDelete("/todos/{id}", Results<Ok, NotFound> (int id) =>
 app.Run();
 
 public record Todo(int Id, string Name, DateTime DueDate, bool IsCompleted);
+
+//Middleware are piece of code that can run before and/or after each http request

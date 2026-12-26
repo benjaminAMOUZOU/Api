@@ -19,3 +19,7 @@ GET http://localhost:5239/todos/2
 ###
 
 DELETE http://localhost:5239/todos/3
+
+###
+
+GET http://localhost:5239/tasks/4
